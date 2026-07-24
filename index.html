@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3HPM — Projects, Tools & Experiments</title>
+  <meta name="description" content="A collection of tools, experiments, artwork, explainers and media projects from 3HPM.">
+  <meta name="theme-color" content="#10110f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --paper: #f0eee7;
+      --ink: #10110f;
+      --muted: #6e7068;
+      --line: #c9c7be;
+      --acid: #c7ff2f;
+      --panel: #e7e4dc;
+      --shadow: 8px 8px 0 #10110f;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(rgba(16,17,15,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16,17,15,.04) 1px, transparent 1px),
+        var(--paper);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .site-shell {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 2px solid var(--ink);
+      background: rgba(240, 238, 231, .92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      font-size: 1.15rem;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--ink);
+      background: var(--acid);
+      display: grid;
+      place-items: center;
+      font-size: .82rem;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-2deg);
+    }
+
+    .nav-note {
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: right;
+    }
+
+    main { padding: 54px 0 30px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 42px;
+      align-items: end;
+      padding: 34px 0 64px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      background: var(--ink);
+    }
+
+    h1 {
+      font-size: clamp(3.4rem, 9vw, 8.5rem);
+      line-height: .84;
+      letter-spacing: -.075em;
+      margin: 0;
+      max-width: 8ch;
+      text-wrap: balance;
+    }
+
+    .hero-copy {
+      border-left: 3px solid var(--ink);
+      padding-left: 24px;
+      margin-bottom: 8px;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      line-height: 1.5;
+    }
+
+    .hero-copy .small {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-top: 18px;
+    }
+
+    .section-label {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      padding: 24px 0 74px;
+    }
+
+    .card {
+      position: relative;
+      min-height: 310px;
+      border: 2px solid var(--ink);
+      background: var(--panel);
+      padding: 24px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translate(-4px, -4px);
+      box-shadow: var(--shadow);
+      background: #f7f5ee;
+      outline: none;
+    }
+
+    .card:nth-child(1) { grid-column: span 7; }
+    .card:nth-child(2) { grid-column: span 5; }
+    .card:nth-child(3) { grid-column: span 5; }
+    .card:nth-child(4) { grid-column: span 7; }
+
+    .card-number {
+      font-size: .74rem;
+      font-weight: 900;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card h2 {
+      font-size: clamp(2.2rem, 5vw, 4.8rem);
+      letter-spacing: -.06em;
+      line-height: .92;
+      margin: auto 0 18px;
+      max-width: 8ch;
+    }
+
+    .card p {
+      margin: 0;
+      max-width: 42ch;
+      line-height: 1.45;
+      color: #373933;
+    }
+
+    .card-arrow {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      background: var(--acid);
+      font-size: 1.4rem;
+      font-weight: 900;
+      transition: transform .16s ease;
+    }
+
+    .card:hover .card-arrow { transform: rotate(-8deg) scale(1.05); }
+
+    .card::after {
+      content: attr(data-type);
+      position: absolute;
+      right: -7px;
+      bottom: 14px;
+      font-weight: 900;
+      font-size: clamp(2.5rem, 6vw, 6rem);
+      letter-spacing: -.07em;
+      color: rgba(16,17,15,.055);
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+
+    .manifesto {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 40px;
+      padding: 52px 0 72px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .manifesto h3 {
+      margin: 0;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .manifesto p {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.8rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      max-width: 24ch;
+    }
+
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 24px 0 34px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .hero-copy { max-width: 40rem; }
+
+      .projects { grid-template-columns: 1fr; }
+
+      .card:nth-child(n) { grid-column: auto; }
+
+      .card { min-height: 270px; }
+
+      .manifesto {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .site-shell { width: min(calc(100% - 20px), var(--max)); }
+      .nav-note { display: none; }
+      main { padding-top: 30px; }
+      .hero { padding-bottom: 42px; }
+      .card { padding: 20px; }
+      .card-arrow { width: 40px; height: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="site-shell nav">
+      <a class="brand" href="/" aria-label="3HPM home">
+        <span class="mark">3H</span>
+        <span>3HPM</span>
+      </a>
+      <div class="nav-note">Independent projects, useful tools,<br>and assorted digital experiments.</div>
+    </div>
+  </header>
+
+  <main class="site-shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">The project shelf</div>
+        <h1>Made for no good reason.</h1>
+      </div>
+
+      <div class="hero-copy">
+        <p>A small collection of things built because they were useful, interesting, or too stubborn to remain only an idea.</p>
+        <p class="small">No grand ecosystem. No synergy deck. Just working projects.</p>
+      </div>
+    </section>
+
+    <div class="section-label">
+      <span>Live projects</span>
+      <span>04 currently online</span>
+    </div>
+
+    <section class="projects" aria-label="3HPM projects">
+      <a class="card" href="https://punchtv.3hpm.ca/" data-type="Watch">
+        <span class="card-number">01 / Entertainment</span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <h2>Punch TV</h2>
+        <p>A focused home for television, movies, discovery and the sort of media rabbit holes that quietly eat an evening.</p>
+      </a>
+
+      <a class="card" href="https://nuvioinstant.3hpm.ca/" data-type="Tool">
+        <span class="card-number">02 / Utility</span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <h2>Nuvio Instant</h2>
+        <p>Practical setup tools and guided configuration for Nuvio, TorBox and connected streaming services.</p>
+      </a>
+
+      <a class="card" href="https://art.3hpm.ca/" data-type="Make">
+        <span class="card-number">03 / Visuals</span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <h2>Art Lab</h2>
+        <p>Image experiments, miniature worlds, visual prompts and polished oddities from the digital workbench.</p>
+      </a>
+
+      <a class="card" href="https://eli5.3hpm.ca/" data-type="Learn">
+        <span class="card-number">04 / Explain</span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <h2>ELI5</h2>
+        <p>Interactive explainers that turn technical ideas into something you can poke, test and actually understand.</p>
+      </a>
+    </section>
+
+    <section class="manifesto">
+      <h3>What 3HPM is</h3>
+      <p>A place for finished work, unfinished thinking, and small tools that solve annoyingly specific problems.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="site-shell footer-row">
+      <span>© <span id="year"></span> 3HPM</span>
+      <span>Built by hand. Deployed suspiciously fast.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
