@@ -71,17 +71,19 @@
       font-size: 1.15rem;
     }
 
-    .mark {
-      width: 34px;
-      height: 34px;
-      border: 2px solid var(--ink);
-      background: var(--acid);
-      display: grid;
-      place-items: center;
-      font-size: .82rem;
-      box-shadow: 3px 3px 0 var(--ink);
-      transform: rotate(-2deg);
-    }
+.mark {
+  width: 52px;
+  height: 34px;
+  border: 2px solid var(--ink);
+  background: var(--acid);
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
 
     .nav-note {
       color: var(--muted);
@@ -350,8 +352,8 @@
   <header>
     <div class="site-shell nav">
       <a class="brand" href="/" aria-label="3HPM home">
-        <span class="mark">3H</span>
-        <span>3HPM</span>
+        <span class="mark">3HPM</span>
+        <span>3 Hole Punch Media</span>
       </a>
       <div class="nav-note">Independent projects, useful tools,<br>and assorted digital experiments.</div>
     </div>
