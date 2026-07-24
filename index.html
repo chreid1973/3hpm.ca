@@ -71,19 +71,19 @@
       font-size: 1.15rem;
     }
 
-.mark {
-  width: 52px;
-  height: 34px;
-  border: 2px solid var(--ink);
-  background: var(--acid);
-  display: grid;
-  place-items: center;
-  font-size: 0.72rem;
-  font-weight: 900;
-  box-shadow: 3px 3px 0 var(--ink);
-  transform: rotate(-2deg);
-  white-space: nowrap;
-}
+    .mark {
+      width: 52px;
+      height: 34px;
+      border: 2px solid var(--ink);
+      background: var(--acid);
+      display: grid;
+      place-items: center;
+      font-size: .72rem;
+      font-weight: 900;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-2deg);
+      white-space: nowrap;
+    }
 
     .nav-note {
       color: var(--muted);
@@ -191,6 +191,14 @@
     .card:nth-child(2) { grid-column: span 5; }
     .card:nth-child(3) { grid-column: span 5; }
     .card:nth-child(4) { grid-column: span 7; }
+    .card:nth-child(5) {
+      grid-column: 1 / -1;
+      min-height: 260px;
+    }
+
+    .card:nth-child(5) h2 {
+      max-width: none;
+    }
 
     .card-number {
       font-size: .74rem;
@@ -281,7 +289,6 @@
       gap: 20px;
       flex-wrap: wrap;
     }
-
 
     /* Decorative coffee-ring image */
     body::after {
@@ -374,7 +381,7 @@
 
     <div class="section-label">
       <span>Live projects</span>
-      <span>04 currently online</span>
+      <span>05 currently online</span>
     </div>
 
     <section class="projects" aria-label="3HPM projects">
@@ -404,6 +411,13 @@
         <span class="card-arrow" aria-hidden="true">↗</span>
         <h2>ELI5</h2>
         <p>Interactive explainers that turn technical ideas into something you can poke, test and actually understand.</p>
+      </a>
+
+      <a class="card" href="https://socialvoid.ca/" data-type="Gather">
+        <span class="card-number">05 / Community</span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <h2>SocialVOID</h2>
+        <p>An independent social platform for communities, conversation and sharing interesting things without the usual engagement-machine sludge.</p>
       </a>
     </section>
 
