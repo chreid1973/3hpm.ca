@@ -25,6 +25,8 @@
 
     body {
       margin: 0;
+      position: relative;
+      overflow-x: hidden;
       background:
         linear-gradient(rgba(16,17,15,.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(16,17,15,.04) 1px, transparent 1px),
@@ -278,6 +280,30 @@
       flex-wrap: wrap;
     }
 
+
+    /* Decorative coffee-ring image */
+    body::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      top: 260px;
+      right: -135px;
+      background: url("assets/coffee-ring.png") no-repeat center / contain;
+      opacity: .26;
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(-9deg);
+      mix-blend-mode: multiply;
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
     @media (max-width: 800px) {
       .hero {
         grid-template-columns: 1fr;
@@ -299,6 +325,14 @@
     }
 
     @media (max-width: 520px) {
+      body::after {
+        width: 320px;
+        height: 320px;
+        top: 410px;
+        right: -165px;
+        opacity: .18;
+      }
+
       .site-shell { width: min(calc(100% - 20px), var(--max)); }
       .nav-note { display: none; }
       main { padding-top: 30px; }
