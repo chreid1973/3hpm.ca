@@ -191,13 +191,12 @@
     .card:nth-child(2) { grid-column: span 5; }
     .card:nth-child(3) { grid-column: span 5; }
     .card:nth-child(4) { grid-column: span 7; }
-    .card:nth-child(5) {
-      grid-column: 1 / -1;
-      min-height: 260px;
-    }
+    .card:nth-child(5) { grid-column: span 7; }
+    .card:nth-child(6) { grid-column: span 5; }
 
-    .card:nth-child(5) h2 {
+    .card[data-type="Library"] h2 {
       max-width: none;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
     }
 
     .card-number {
@@ -381,7 +380,7 @@
 
     <div class="section-label">
       <span>Live projects</span>
-      <span>05 currently online</span>
+      <span>06 currently online</span>
     </div>
 
     <section class="projects" aria-label="3HPM projects">
@@ -399,22 +398,29 @@
         <p>Practical setup tools and guided configuration for Nuvio, TorBox and connected streaming services.</p>
       </a>
 
+      <a class="card" href="https://library.3hpm.ca/" data-type="Library">
+        <span class="card-number">03 / Utility</span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <h2>Nuvio Library Catalog</h2>
+        <p>Turn your personal Nuvio library into custom, automatically updated catalogs displayed directly on your home screen.</p>
+      </a>
+
       <a class="card" href="https://art.3hpm.ca/" data-type="Make">
-        <span class="card-number">03 / Visuals</span>
+        <span class="card-number">04 / Visuals</span>
         <span class="card-arrow" aria-hidden="true">↗</span>
         <h2>Art Lab</h2>
         <p>Image experiments, miniature worlds, visual prompts and polished oddities from the digital workbench.</p>
       </a>
 
       <a class="card" href="https://eli5.3hpm.ca/" data-type="Learn">
-        <span class="card-number">04 / Explain</span>
+        <span class="card-number">05 / Explain</span>
         <span class="card-arrow" aria-hidden="true">↗</span>
         <h2>ELI5</h2>
         <p>Interactive explainers that turn technical ideas into something you can poke, test and actually understand.</p>
       </a>
 
       <a class="card" href="https://socialvoid.ca/" data-type="Gather">
-        <span class="card-number">05 / Community</span>
+        <span class="card-number">06 / Community</span>
         <span class="card-arrow" aria-hidden="true">↗</span>
         <h2>SocialVOID</h2>
         <p>An independent social platform for communities, conversation and sharing interesting things without the usual engagement-machine sludge.</p>
